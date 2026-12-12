@@ -15,4 +15,31 @@
 <path d="M1 207h298M52 211h196M71 215h158M42 149v-40q13 7 29 2v18q-14 5-29-2m0-12q14 7 29 2m-29 4q14 7 29 2M242 150v-38q12 6 25 1v15q-14 6-25-1"/>
 </svg></div>
 <a class=row href="easy.html"><i>A</i><div><strong>Easy</strong>Brush up on terms, court cases and key documents.<div><small id="Easy">75 questions</small></div></div><b aria-hidden="true">→</b></a><a class=row href="challenge.html"><i>B</i><div><strong>Challenge</strong>Read a scenario and pick the best answer.<div><small id="Challenge">75 questions</small></div></div><b aria-hidden="true">→</b></a>
-<footer><span>Multiple choice · Untimed</span><span>Progress saves in this browser</span></footer></main><script>for(const n of ['Easy','Challenge'])try{let s=JSON.parse(localStorage.getItem('publicGov'+n+'v1'));if(s)document.getElementById(n).textContent=s.mode==='results'?'View results':Object.keys(s.a).length+' of '+s.ids.length+' answered · Resume'}catch{}</script></html>
+<footer><span>Multiple choice · Untimed</span><span>Progress saves in this browser</span></footer></main><script>for(const n of ['Easy','Challenge'])try{let s=JSON.parse(localStorage.getItem('publicGov'+n+'v1'));if(s)document.getElementById(n).textContent=s.mode==='results'?'View results':Object.keys(s.a).length+' of '+s.ids.length+' answered · Resume'}catch{}</script><aside id="visits" hidden style="max-width:802px;margin:12px auto 45px;padding:14px 18px;border-top:1px solid #a5adb0;font:14px/1.5 Arial;color:#152e49">
+<div id="visitAsk">Allow Google Analytics cookies to count visits and see which practice tests people open? Google receives page and device data. Answers and grades stay in your browser. Both tests work either way. <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">How Google uses data</a><br><button type="button" id="visitYes">Allow</button> <button type="button" id="visitNo">No thanks</button></div>
+<button type="button" id="visitEdit" hidden>Analytics preferences</button></aside>
+<style>#visits button{background:transparent;border:1px solid currentColor;border-radius:3px;color:inherit;min-height:44px;padding:6px 15px;font:inherit;margin:6px 5px 0 0;cursor:pointer}#visits a{text-decoration:underline}#visits [hidden]{display:none}</style>
+<script>
+(()=>{
+if(location.hostname!=='apgovfinal.github.io')return;
+const id='G-NMGFSLXFDD',pref='govAnalyticsV1',get=x=>document.getElementById(x),ask=get('visitAsk'),edit=get('visitEdit');
+let value='',loaded=false;
+try{value=localStorage.getItem(pref)}catch{}
+function show(open){ask.hidden=!open;edit.hidden=open}
+function start(){
+ if(loaded||value!=='yes'||navigator.globalPrivacyControl||navigator.doNotTrack==='1')return;
+ loaded=true;window.dataLayer=window.dataLayer||[];
+ function tag(){window.dataLayer.push(arguments)}
+ tag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});
+ tag('js',new Date());
+ tag('config',id,{allow_google_signals:false,allow_ad_personalization_signals:false,page_location:location.origin+location.pathname,page_referrer:'',cookie_domain:'none',cookie_expires:2592000});
+ const el=document.createElement('script');el.async=true;el.src='https://www.googletagmanager.com/gtag/js?id='+id;document.head.appendChild(el)
+}
+function choose(v){value=v;try{localStorage.setItem(pref,v)}catch{}
+if(v==='no'){window['ga-disable-'+id]=true;for(const name of ['_ga','_ga_NMGFSLXFDD'])document.cookie=name+'=; Max-Age=0; path=/; Secure';if(loaded){location.reload();return}}else{window['ga-disable-'+id]=false;start()}show(false)}
+get('visitYes').onclick=()=>choose('yes');get('visitNo').onclick=()=>choose('no');edit.onclick=()=>show(true);
+if(navigator.globalPrivacyControl||navigator.doNotTrack==='1')return;
+get('visits').hidden=false;show(!value);start();
+window.addEventListener('storage',e=>{if(e.key===pref&&e.newValue!=='yes'&&loaded){window['ga-disable-'+id]=true;location.reload()}})
+})()
+</script></html>

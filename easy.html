@@ -42,4 +42,31 @@ function blank(){let k=s.ids.findIndex(i=>!s.a[i]);if(k<0)finish();else if(confi
 function finish(){let b=s.ids.length-count();if(confirm((b?b+' unanswered will count as missed. ':'')+'Submit and reveal answers?')){if(s.ids.length===75){grades[3]=s.ids.filter(right).length*100/75;openCalc=true}s.mode='results';draw()}}
 function restart(){if(confirm('Replace this report with a new 75-question test?')){s=fresh(all);draw()}}
 function retry(){if(confirm('Replace this report with a practice round on your review topics? The same questions will be shuffled.')){s=fresh(s.ids.filter(weak));draw()}}
-draw()</script></html>
+draw()</script><aside id="visits" hidden style="max-width:802px;margin:12px auto 45px;padding:14px 18px;border-top:1px solid #a5adb0;font:14px/1.5 Arial;color:#152e49">
+<div id="visitAsk">Allow Google Analytics cookies to count visits and see which practice tests people open? Google receives page and device data. Answers and grades stay in your browser. Both tests work either way. <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">How Google uses data</a><br><button type="button" id="visitYes">Allow</button> <button type="button" id="visitNo">No thanks</button></div>
+<button type="button" id="visitEdit" hidden>Analytics preferences</button></aside>
+<style>#visits button{background:transparent;border:1px solid currentColor;border-radius:3px;color:inherit;min-height:44px;padding:6px 15px;font:inherit;margin:6px 5px 0 0;cursor:pointer}#visits a{text-decoration:underline}#visits [hidden]{display:none}</style>
+<script>
+(()=>{
+if(location.hostname!=='apgovfinal.github.io')return;
+const id='G-NMGFSLXFDD',pref='govAnalyticsV1',get=x=>document.getElementById(x),ask=get('visitAsk'),edit=get('visitEdit');
+let value='',loaded=false;
+try{value=localStorage.getItem(pref)}catch{}
+function show(open){ask.hidden=!open;edit.hidden=open}
+function start(){
+ if(loaded||value!=='yes'||navigator.globalPrivacyControl||navigator.doNotTrack==='1')return;
+ loaded=true;window.dataLayer=window.dataLayer||[];
+ function tag(){window.dataLayer.push(arguments)}
+ tag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});
+ tag('js',new Date());
+ tag('config',id,{allow_google_signals:false,allow_ad_personalization_signals:false,page_location:location.origin+location.pathname,page_referrer:'',cookie_domain:'none',cookie_expires:2592000});
+ const el=document.createElement('script');el.async=true;el.src='https://www.googletagmanager.com/gtag/js?id='+id;document.head.appendChild(el)
+}
+function choose(v){value=v;try{localStorage.setItem(pref,v)}catch{}
+if(v==='no'){window['ga-disable-'+id]=true;for(const name of ['_ga','_ga_NMGFSLXFDD'])document.cookie=name+'=; Max-Age=0; path=/; Secure';if(loaded){location.reload();return}}else{window['ga-disable-'+id]=false;start()}show(false)}
+get('visitYes').onclick=()=>choose('yes');get('visitNo').onclick=()=>choose('no');edit.onclick=()=>show(true);
+if(navigator.globalPrivacyControl||navigator.doNotTrack==='1')return;
+get('visits').hidden=false;show(!value);start();
+window.addEventListener('storage',e=>{if(e.key===pref&&e.newValue!=='yes'&&loaded){window['ga-disable-'+id]=true;location.reload()}})
+})()
+</script></html>
